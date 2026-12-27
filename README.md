@@ -26,16 +26,13 @@ The clock itself is Omarchy's own and uses what that one uses.
 
 ## Install
 
-1. Install [omeetingbar](https://github.com/lucarlig/omeetingbar-rs#setup) and sign in to Google as its
-   README says. `omeetingbar agenda 2026-01-01` should print your meetings. Without it this is Omarchy's
-   normal clock.
-2. Add the clock. It takes the place of Omarchy's own and keeps your time format. There is
-   nothing to build:
-
 ```bash
-omarchy plugin add https://github.com/lucarlig/omarchy-clock.git
-omarchy plugin enable io.github.lucarlig.agenda-clock
+omarchy plugin add https://github.com/lucarlig/omarchy-clock.git --enable
 ```
+
+It takes the place of Omarchy's own clock and keeps your time format. For your meetings, also add
+[omeetingbar](https://github.com/lucarlig/omeetingbar-rs#setup), click "Set up" in the bar and sign in
+to Google as its README says. The clock finds it by itself.
 
 To update, run `omarchy plugin update io.github.lucarlig.agenda-clock && omarchy restart shell`.
 
