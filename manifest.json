@@ -1,10 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "luca.clock",
-  "name": "My Clock",
-  "version": "1.1.0",
-  "author": "Omarchy",
-  "description": "Date/time label with a calendar popup that shows your Google Calendar",
+  "id": "io.github.lucarlig.agenda-clock",
+  "name": "Agenda Clock",
+  "version": "1.2.0",
+  "author": "lucarlig",
+  "license": "MIT",
+  "homepage": "https://github.com/lucarlig/omarchy-clock",
+  "description": "Omarchy's clock with your Google Calendar in its popup: a dot on every day with meetings, and the meetings of the day you click. Reads the calendar through omeetingbar, a small Rust program.",
   "kinds": [
     "bar-widget"
   ],
@@ -12,13 +14,13 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "My Clock",
-    "description": "Date/time label with a calendar popup",
+    "displayName": "Agenda Clock",
+    "description": "Date and time in the bar. Left click opens the calendar with your meetings, right click changes the format, middle click picks the timezone.",
     "category": "Time",
-    "allowMultiple": false
+    "allowMultiple": false,
+    "defaultSection": "center"
   },
   "omarchy": {
     "clonedFrom": "omarchy.clock"
-  },
-  "homepage": "https://github.com/lucarlig/omarchy-clock"
+  }
 }

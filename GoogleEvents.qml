@@ -33,7 +33,7 @@ Item {
     }
     requestedDate = firstDate
     if (loadedDate !== firstDate) status = "loading"
-    // `timeout` also turns a missing program into an exit code.
+    // `timeout` also turns a missing program into an exit code, 127.
     reader.command = ["timeout", "25s", "omeetingbar", "agenda", requestedDate]
     reader.running = true
   }
@@ -45,6 +45,10 @@ Item {
     onExited: function(exitCode) {
       if (root.requestedDate !== root.firstDate) {
         Qt.callLater(root.refresh)
+        return
+      }
+      if (exitCode === 127) {
+        root.status = "missing"
         return
       }
       try {
