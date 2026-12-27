@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "luca.clock",
   "name": "My Clock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Omarchy",
-  "description": "Date/time label with a calendar popup",
+  "description": "Date/time label with a calendar popup that shows your Google Calendar",
   "kinds": [
     "bar-widget"
   ],
@@ -19,5 +19,6 @@
   },
   "omarchy": {
     "clonedFrom": "omarchy.clock"
-  }
+  },
+  "homepage": "https://github.com/lucarlig/omarchy-clock"
 }

@@ -843,7 +843,7 @@ Panel {
               text: {
                 switch (googleEvents.status) {
                 case "loading": return qsTr("Loading Google Calendar…")
-                case "disconnected": return qsTr("Connect Google Calendar in Online Accounts.")
+                case "disconnected": return qsTr("Sign in to Google with: omeetingbar login")
                 case "unavailable": return qsTr("Google Calendar is temporarily unavailable.")
                 case "partial": return qsTr("Some Google Calendar data may be out of date.")
                 default: return root.selectedEvents.length ? "" : qsTr("No events")
