@@ -38,8 +38,8 @@ omarchy plugin remove io.github.lucarlig.agenda-clock
 ## Privacy
 
 The clock runs `omeetingbar agenda DATE` when you open it, every five minutes while it is open, and when
-you change the month. It makes no network requests of its own and stores nothing. omeetingbar asks Google
-only, with read-only access.
+you change the month. It makes no network requests of its own and stores nothing. omeetingbar only
+reads your Google Calendar.
 
 ## Run and test
 
