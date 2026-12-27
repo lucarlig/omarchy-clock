@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # stops at an error in a pipe too
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Secrets, in every commit
+        run: docker run --rm -v "$PWD:/repo:ro" "$GITLEAKS" git --redact --verbose /repo
+        env:
+          GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+      - name: Omarchy accepts the plugin
+        run: curl -fsSL https://raw.githubusercontent.com/omacom/omarchy/412fc7bde0ceb31c653a0ff8d01a7809d470c41a/bin/omarchy-plugin-validate | bash -s -- .
+      - name: QML syntax
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -qq --no-install-recommends qt6-declarative-dev-tools > /dev/null
+          for file in *.qml; do /usr/lib/qt6/bin/qmlformat "$file" > /dev/null; done

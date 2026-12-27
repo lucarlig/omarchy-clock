@@ -1,5 +1,7 @@
 # Agenda Clock
 
+[![CI](https://github.com/lucarlig/omarchy-clock/actions/workflows/ci.yml/badge.svg)](https://github.com/lucarlig/omarchy-clock/actions/workflows/ci.yml)
+
 [Omarchy](https://omarchy.org)'s bar clock with your Google Calendar in its popup: a dot on every day that
 has meetings, and the meetings of the day you click. It is made to use very little RAM.
 
@@ -27,7 +29,8 @@ The clock itself is Omarchy's own and uses what that one uses.
 1. Install [omeetingbar](https://github.com/lucarlig/omeetingbar-rs#setup) and sign in to Google as its
    README says. `omeetingbar agenda 2026-01-01` should print your meetings. Without it this is Omarchy's
    normal clock.
-2. Add the clock. It takes the place of Omarchy's own and keeps your time format:
+2. Add the clock. It takes the place of Omarchy's own and keeps your time format. There is
+   nothing to build:
 
 ```bash
 omarchy plugin add https://github.com/lucarlig/omarchy-clock.git
@@ -64,6 +67,8 @@ omarchy-shell omarchy.clock toggle          # open or close the popup
 omarchy plugin validate .
 omarchy agent look plugin .                 # a picture of the clock and its QML errors
 ```
+
+GitHub checks every push for secrets, a valid manifest and QML syntax.
 
 ## What differs from Omarchy's clock
 
