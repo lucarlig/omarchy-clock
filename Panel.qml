@@ -846,7 +846,7 @@ Panel {
                 case "missing": return qsTr("Install omeetingbar to see your meetings here.")
                 case "disconnected": return qsTr("Sign in to Google with: omeetingbar login")
                 case "unavailable": return qsTr("Google Calendar is temporarily unavailable.")
-                case "partial": return qsTr("Some Google Calendar data may be out of date.")
+                case "partial": return qsTr("Some events may be missing or out of date.")
                 default: return root.selectedEvents.length ? "" : qsTr("No events")
                 }
               }

@@ -41,6 +41,9 @@ The clock runs `omeetingbar agenda DATE` when you open it, every five minutes wh
 you change the month. It makes no network requests of its own and stores nothing. omeetingbar only
 reads your Google Calendar.
 
+It reads at most 1 MB from that program and shows at most 50 meetings a day, so a huge calendar cannot
+keep the shell busy.
+
 ## Run and test
 
 ```bash
