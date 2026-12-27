@@ -1,13 +1,26 @@
 # Agenda Clock
 
 [Omarchy](https://omarchy.org)'s bar clock with your Google Calendar in its popup: a dot on every day that
-has meetings, and the meetings of the day you click.
+has meetings, and the meetings of the day you click. It is made to use very little RAM.
 
 ![The clock's popup with a month and the meetings of one day](preview.png)
 
 The calendar comes from [omeetingbar](https://github.com/lucarlig/omeetingbar-rs), a small Rust program
-that also runs a meeting bar. Nothing keeps running between two looks at the calendar, and one Google
-login serves both.
+that also runs a meeting bar. One Google login serves both.
+
+## Why
+
+A calendar in the bar usually comes from GNOME's calendar services (Evolution Data Server and GNOME
+Online Accounts). They stay in memory all day, even when you never open the calendar. Measured on one
+laptop (Apple M1 Pro, Arch Linux ARM) with one Google account:
+
+| | GNOME's calendar services | Agenda Clock |
+|---|---|---|
+| Stays running | about 85 MB | 0 MB |
+| While it reads the calendar | the same 85 MB | about 7 MB more, for two seconds |
+
+With a GNOME login, its helper (about 25 MB) also starts for a moment when the login needs renewing.
+The clock itself is Omarchy's own and uses what that one uses.
 
 ## Install
 

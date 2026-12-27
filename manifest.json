@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "io.github.lucarlig.agenda-clock",
   "name": "Agenda Clock",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "lucarlig",
   "license": "MIT",
   "homepage": "https://github.com/lucarlig/omarchy-clock",
-  "description": "Omarchy's clock with your Google Calendar in its popup: a dot on every day with meetings, and the meetings of the day you click. Reads the calendar through omeetingbar, a small Rust program.",
+  "description": "Omarchy's clock with your Google Calendar in its popup, made to use very little RAM. GNOME's calendar services, the usual way to do this, keep about 85 MB running all the time. This clock asks omeetingbar, a small Rust program that takes about 7 MB for two seconds and then ends. Days with meetings get a dot, and a click lists them.",
   "kinds": [
     "bar-widget"
   ],
